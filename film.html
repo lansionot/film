@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LayarKaca - Streaming Film Terlengkap</title>
+    <style>
+        /* === RESET & VARIABEL TEMA === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --bg-color: #0f0f0f;
+            --text-color: #ffffff;
+            --primary-color: #e50914;
+            --secondary-color: #1f1f1f;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        /* === NAVIGASI (MENU) === */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+            z-index: 1000;
+            transition: background 0.3s ease;
+        }
+
+        header.scrolled {
+            background: #141414;
+            padding: 15px 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-menu a {
+            color: #e5e5e5;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: white;
+            font-weight: bold;
+        }
+
+        .search-btn {
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .search-btn:hover {
+            background: white;
+            color: black;
+        }
+
+        /* === HERO SECTION (FILM UNGGULAN) === */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 50px;
+            /* Menggunakan warna gradasi sebagai pengganti gambar background asli */
+            background: linear-gradient(to right, rgba(15,15,15,1) 20%, rgba(15,15,15,0) 100%), 
+                        url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&q=80&w=1925&ixlib=rb-4.0.3') center/cover;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            margin-top: 50px;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #d2d2d2;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-right: 15px;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-play {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-info {
+            background-color: rgba(109, 109, 110, 0.7);
+            color: white;
+        }
+
+        /* === BAGIAN KARTU FILM === */
+        .movie-section {
+            padding: 40px 50px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .movie-card {
+            background-color: var(--secondary-color);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.8);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .movie-poster {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background-color: #333; /* Placeholder color */
+        }
+
+        .movie-info {
+            padding: 15px;
+        }
+
+        .movie-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .movie-meta {
+            font-size: 0.9rem;
+            color: #8c8c8c;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* === FOOTER === */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            color: #737373;
+            font-size: 0.9rem;
+            border-top: 1px solid #333;
+        }
+
+        /* === RESPONSIF UNTUK HP === */
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            .nav-menu { display: none; /* Sembunyikan menu di HP untuk kesederhanaan */ }
+            .hero { padding: 0 20px; text-align: center; }
+            .hero-content { margin: 0 auto; }
+            .hero-title { font-size: 2.2rem; }
+            .movie-section { padding: 20px; }
+            .movie-grid { grid-template-columns: repeat(2, 1fr); }
+            .movie-poster { height: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigasi -->
+    <header id="navbar">
+        <a href="#" class="logo">LAYARKACA</a>
+        <ul class="nav-menu">
+            <li><a href="#">Beranda</a></li>
+            <li><a href="#">Serial TV</a></li>
+            <li><a href="#">Film</a></li>
+            <li><a href="#">Terbaru & Populer</a></li>
+            <li><a href="#">Daftar Saya</a></li>
+        </ul>
+        <button class="search-btn" onclick="alert('Fitur pencarian akan segera hadir!')">Cari Film</button>
+    </header>
+
+    <!-- Hero Section (Film Pilihan) -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Petualangan Epik Ruang Angkasa</h1>
+            <p class="hero-desc">Saksikan perjalanan umat manusia menembus batas waktu dan ruang angkasa untuk menemukan rumah baru bagi kehidupan yang perlahan memudar.</p>
+            <button class="btn btn-play" onclick="alert('Mulai memutar film...')">▶ Putar</button>
+            <button class="btn btn-info" onclick="alert('Menampilkan detail film')">ℹ Selengkapnya</button>
+        </div>
+    </section>
+
+    <!-- Deretan Film Trending -->
+    <section class="movie-section">
+        <h2 class="section-title">Sedang Tren Sekarang</h2>
+        <div class="movie-grid">
+            <!-- Kartu Film 1 -->
+            <div class="movie-card" onclick="alert('Buka Film 1')">
+                <img src="https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?w=500&q=80" alt="Poster Film" class="movie-poster">
+                <div class="movie-info">
+                    <h3>Aksi Tanpa Batas</h3>
+                    <div class="movie-meta"><span>2026</span> <span>16+</span></div>
+                </div>
+            </div>
+            <!-- Kartu Film 2 -->
+            <div class="movie-card" onclick="alert('Buka Film 2')">
+                <img src="https://images.unsplash.com/photo-1518715505963-4856f6b15809?w=500&q=80" alt="Poster Film" class="movie-poster">
+                <div class="movie-info">
+                    <h3>Misteri Kabut Malam</h3>
+                    <div class="movie-meta"><span>2025</span> <span>13+</span></div>
+                </div>
+            </div>
+            <!-- Kartu Film 3 -->
+            <div class="movie-card" onclick="alert('Buka Film 3')">
+                <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500&q=80" alt="Poster Film" class="movie-poster">
+                <div class="movie-info">
+                    <h3>Komedi Gila-Gilaan</h3>
+                    <div class="movie-meta"><span>2026</span> <span>Semua Umur</span></div>
+                </div>
+            </div>
+            <!-- Kartu Film 4 -->
+            <div class="movie-card" onclick="alert('Buka Film 4')">
+                <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=500&q=80" alt="Poster Film" class="movie-poster">
+                <div class="movie-info">
+                    <h3>Kisah Sang Legenda</h3>
+                    <div class="movie-meta"><span>2024</span> <span>13+</span></div>
+                </div>
+            </div>
+            <!-- Kartu Film 5 -->
+            <div class="movie-card" onclick="alert('Buka Film 5')">
+                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=500&q=80" alt="Poster Film" class="movie-poster">
+                <div class="movie-info">
+                    <h3>Dunia Masa Depan</h3>
+                    <div class="movie-meta"><span>2026</span> <span>18+</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 LayarKaca. Dibuat untuk keperluan demonstrasi desain web.</p>
+    </footer>
+
+    <!-- JavaScript untuk interaksi sederhana -->
+    <script>
+        // Membuat efek latar belakang navigasi menjadi gelap saat halaman di-scroll ke bawah
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>
